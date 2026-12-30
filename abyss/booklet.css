@@ -1,0 +1,91 @@
+#readBooklet{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;background:#3b493fdd;border:1px solid #dfd3a9;color:#fff9da;box-shadow:0 2px 4px #23190a66;padding:7px 13px;font-size:13px;border-radius:4px}
+#booklet{border:0;background:transparent;padding:0;margin:auto;color:#283a36;width:min(800px,94vw);max-height:94svh;overflow:visible;font:500 clamp(14px,2vw,18px)/1.65 "Yu Gothic",Meiryo,sans-serif}
+#booklet::backdrop{background:#201b12c7;backdrop-filter:blur(3px)}
+#booklet *{touch-action:auto;user-select:text}
+.book-paper{display:flex;flex-direction:column;max-height:94svh;background:repeating-linear-gradient(0deg,#9a854007 0 1px,transparent 1px 4px),linear-gradient(100deg,#f0e4c2,#fff5d9 13%,#f7edcb 49%,#e3d5ad 50%,#f7edcb 51%,#fff5d9 90%,#e8d9ab);border:1px solid #a9946b;box-shadow:0 8px 25px #0006,3px 3px 0 #c2b18b,-2px 1px 0 #f7e5c0}
+.book-head{display:flex;justify-content:space-between;gap:8px;padding:10px clamp(15px,4vw,34px);color:#fff1cf;background:#28594c;border-block:3px double #b1ac78;font:bold clamp(11px,2vw,15px)/1.2 system-ui;letter-spacing:.09em}
+.book-content{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,27px) clamp(16px,4vw,38px);min-height:0;scrollbar-color:#958452 #e3d5ad}
+.book-number{color:#a73b27;font:bold 13px/1.3 Georgia,serif;letter-spacing:.14em}
+#bookTitle{font:bold clamp(22px,4vw,34px)/1.25 "Yu Mincho",serif;margin:.2em 0 .6em;color:#1e5146;border-bottom:2px solid #336952;padding-bottom:.3em;outline:none}
+.book-content p{margin:.45em 0 .8em}
+.book-lead{font-weight:700;color:#863321}
+.book-art{width:min(32%,240px);float:right;margin:.2em 0 .9em 1.1em;filter:sepia(.1);border:1px solid #84734d;box-shadow:2px 3px 0 #cdba8a}
+.book-content section{margin:0 0 .65em}
+.book-content h2{font-size:1.03em;margin:0;color:#255a50;line-height:1.3}
+.book-content section p{margin:.15em 0}
+.book-note{clear:both;border:1px dashed #b37d46;background:#f3dca5;padding:.55em .75em;color:#743a22;font-weight:700}
+.book-controls{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px clamp(10px,3vw,27px);border-top:2px solid #397261;background:#efe0b8;font:bold 13px system-ui;flex-shrink:0;flex-wrap:wrap}
+.book-controls button{min-height:36px;border:1px solid #4c6b5c;background:#376c5d;box-shadow:0 2px 0 #233e36;color:#fff5db;padding:0 12px;border-radius:4px}
+.book-controls button:disabled{opacity:.42;pointer-events:none}
+.book-controls button:focus-visible,#readBooklet:focus-visible{outline:2px solid #ad492c;outline-offset:3px}
+#bookNext{background:#a7422b;border-color:#87351d;box-shadow:0 2px #652819}
+#bookSkip{background:transparent;color:#4f5543;border-color:#a09473;box-shadow:none}
+#bookPage{min-width:40px;text-align:center;color:#465347}
+@media(max-height:420px){.book-head,.book-controls{padding-block:5px}.book-content{padding-block:9px}.book-controls button{min-height:31px}#bookTitle{font-size:21px;margin-block:.15em .3em}#booklet{font-size:14px}}
+@media(max-width:430px){.book-art{width:40%;margin-left:.7em}.book-controls{gap:5px}.book-controls button{padding:0 8px}#readBooklet{right:9px}}
+#ocean .finale-controls{bottom:max(3%,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:3px}
+#ocean .finale-controls button{min-height:20px;touch-action:manipulation}
+#ocean .finale-controls button[hidden]{display:none}
+/* Folded instruction paper sits on the tabletop, not in the menu. */
+#readBooklet{position:fixed;top:auto;right:max(13px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:clamp(82px,11.5vw,154px);height:auto;aspect-ratio:380/258;z-index:4;display:block;visibility:hidden;box-shadow:none;border:0;border-radius:0;background:none;padding:0;transform:rotate(-.12rad);filter:drop-shadow(2px 4px 3px #34170a9c);touch-action:manipulation}
+body.play:not(.viewing):not(.turning) #readBooklet{visibility:visible}
+#readBooklet canvas{width:100%;height:100%;pointer-events:none}
+#readBooklet:hover{filter:brightness(1.06) drop-shadow(2px 4px 3px #34170a9c)}
+#readBooklet:focus-visible{outline:2px solid #fff2bb;outline-offset:4px}
+@media(orientation:portrait){#readBooklet{right:6vw;bottom:8svh;width:clamp(90px,27vw,150px)}}
+@media(orientation:landscape) and (max-height:480px){#readBooklet{right:5px;bottom:7px;width:66px}#hint{max-width:calc(100vw - 154px)}}
+@media(orientation:landscape) and (min-height:481px){#hint{max-width:calc(100vw - 25vw)}}
+#booklet .book-head{background:#06443a;border-bottom:5px solid #ee681d;color:#fff3cc;font-weight:900;letter-spacing:.06em}
+#booklet .book-head em{font-style:normal;color:#ffe398}
+#booklet .book-number{font:900 14px "Yu Gothic",Meiryo,sans-serif;color:#a32c1d;letter-spacing:.10em}
+#booklet #bookTitle{font:900 clamp(25px,4.5vw,39px)/1.2 "Yu Gothic",Meiryo,sans-serif;color:#ad2418;letter-spacing:-.02em;border-bottom:3px double #17665b}
+#booklet .book-lead{color:#0c4b43;font-weight:900}
+#booklet .book-art{width:min(43%,320px);border:3px solid #124e47}
+#booklet .book-note{background:#f5ca7e;border:2px solid #bc4d29;color:#6c280f;font-weight:900}
+#booklet .book-controls{border-top:4px solid #0b4d43}
+#booklet .book-controls button[hidden]{display:none}
+@media(max-height:420px){#booklet #bookTitle{font-size:22px}}
+@media(max-width:430px){#booklet .book-art{width:42%}.book-head span:last-child{font-size:10px}}
+
+body.play:has(#hold:not([hidden])) #readBooklet{visibility:hidden}
+
+/* Two-ink lithographic-style print on a real paper image. */
+#booklet{width:min(940px,94vw);max-height:94svh;overflow:visible;background:transparent;color:#302a23;line-height:1.55;font:500 clamp(14px,1.75vw,18px)/1.6 "Yu Mincho",Meiryo,serif}
+#booklet::backdrop{background:#17151091;backdrop-filter:blur(2px)}
+#booklet .book-paper{position:relative;display:block;max-height:min(82svh,650px);background:#e9e0cd url(paper60.webp) center/100% 100% no-repeat;border:0;border-radius:2px 1px 3px 2px;box-shadow:0 12px 25px #180e07a6,1px 1px 0 #9c8c71,3px 3px 1px #b1a58d,-1px -1px 1px #f2e9d7;transform-origin:center;perspective:1100px}
+#booklet .book-content{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.6vw,55px);padding:clamp(18px,3.2vw,38px);max-height:min(82svh,650px);min-height:260px;overflow:auto;scrollbar-color:#9f9177 #e2d7c5;position:relative;background:none}
+#booklet .book-leaf{display:flex;flex-direction:column;min-width:0;position:relative;min-height:100%;isolation:isolate}
+#booklet .book-imprint{font:bold 12px/1.2 "Yu Mincho",serif;letter-spacing:.05em;color:#40362d;border-bottom:1px solid #9d8574;padding-bottom:6px;margin-bottom:16px}
+#booklet .book-number{font:bold 13px/1.3 "Yu Mincho",serif;color:#8c3b30;letter-spacing:.07em;margin-bottom:5px}
+#booklet #bookTitle{font:900 clamp(26px,4vw,42px)/1.18 "Yu Mincho",Meiryo,serif;color:#8c382e;letter-spacing:-.02em;border:0;margin:0 0 .42em;padding:0;overflow-wrap:anywhere}
+#booklet .book-lead{font-weight:900;color:#302a23;font-size:1.08em;margin:.1em 0 .65em}
+#booklet .leaf-text>p{margin:.7em 0;font-weight:500}
+#booklet .leaf-text .book-lead{font-weight:900}
+#booklet .book-art{display:block;width:100%;float:none;margin:15px 0 12px;border:0;box-shadow:none;filter:none;mix-blend-mode:multiply;aspect-ratio:680/416}
+#booklet .book-note{background:none;color:#8c382e;border:1px solid #8c382e;padding:9px 11px;margin:14px 0 9px;font-weight:900;clear:none}
+#booklet .leaf-text .book-note{font-weight:900}
+#booklet .book-content section section{margin:8px 0 17px;border:0}
+#booklet .book-content h2{font:900 1.13em/1.35 "Yu Mincho",serif;color:#382c23;border-bottom:1px solid #a2846d;padding-bottom:4px}
+#booklet .printed-page{margin-top:auto;padding-top:14px;text-align:center;font:12px Georgia,serif;color:#5b4e3e}
+#booklet .book-controls{border:0;background:transparent;padding:10px 4px 0;display:flex;gap:11px;box-shadow:none;color:#fff4de;font:600 13px system-ui;transition:opacity .12s}
+#booklet .book-controls button{background:#2e251ed9;color:#fff4de;border:1px solid #d6c2a0;box-shadow:none;border-radius:3px;padding:0 13px;min-height:35px;touch-action:manipulation}
+#booklet #bookNext{background:#6f3027;border-color:#d6c2a0}
+#booklet #bookSkip{background:#2e251ed9;color:#fff4de;border-color:#d6c2a0}
+#booklet #bookPage{color:#fff5e1}
+#booklet .book-flap{position:absolute;inset:0 0 0 50%;transform-origin:left center;z-index:2;background:#e9e0cd url(paper60.webp) center/100% 100%;opacity:0;pointer-events:none;box-shadow:2px 2px 5px #24160a5c;background-size:100% 100%;background-repeat:no-repeat;backface-visibility:visible}
+#booklet.unfolding .book-controls{opacity:0;pointer-events:none}
+#booklet.unfolding .book-content{pointer-events:none}
+@media(orientation:portrait){#booklet{width:90vw;font-size:15px}#booklet .book-paper{max-height:79svh}#booklet .book-content{grid-template-columns:1fr;gap:21px;padding:20px 20px;max-height:79svh;min-height:260px}#booklet .book-leaf{min-height:0}#booklet #bookTitle{font-size:29px}#booklet .book-art{width:100%;margin:0 auto 8px}#booklet .book-flap{inset:50% 0 0;transform-origin:top center}}
+@media(orientation:landscape) and (max-height:480px){#booklet{font-size:13px;width:min(93vw,650px)}#booklet .book-paper,#booklet .book-content{max-height:78svh}#booklet .book-content{min-height:0;padding:13px 17px;gap:24px}#booklet #bookTitle{font-size:23px}.book-imprint{margin-bottom:8px}#booklet .book-controls{padding-top:6px}#booklet .book-controls button{min-height:30px}#booklet .book-art{margin:4px 0 8px}}
+#booklet .book-leaf.turnable{cursor:pointer;touch-action:pan-y}
+#booklet .book-leaf.turnable:hover::after{content:'';position:absolute;inset:-7px -6px;pointer-events:none;border:1px solid #6e4e2e36;border-radius:2px;box-shadow:inset 0 0 10px #6e4e2e09;z-index:-1}
+#booklet .book-leaf.turnable:focus-visible{outline:1px dashed #84554a;outline-offset:5px}
+#booklet .book-leaf:not(.turnable){cursor:default}
+#booklet.page-turn .book-controls,#booklet.page-turn .book-content{pointer-events:none}
+#booklet .book-flap canvas{width:100%;height:100%;object-fit:fill;display:block}
+#booklet .book-flap canvas[hidden]{display:none}
+#booklet .book-flap{transform-style:preserve-3d}
+#booklet .book-flap canvas{transform:rotateY(180deg);backface-visibility:hidden}
+@media(orientation:portrait){#booklet .book-flap canvas{transform:rotateX(180deg)}}
+#booklet .book-flap canvas{transform:scaleX(-1);backface-visibility:visible}
+@media(orientation:portrait){#booklet .book-flap canvas{transform:scaleY(-1)}}

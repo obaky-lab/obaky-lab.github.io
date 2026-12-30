@@ -1,0 +1,175 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" href="cover51.webp" fetchpriority="high"><link rel="preload" as="image" href="seabed.webp" fetchpriority="low"><link rel="preload" as="image" href="kourin.webp" fetchpriority="low"><link rel="preload" as="image" href="case.webp" fetchpriority="low"><link rel="preload" as="image" href="balls.webp" fetchpriority="low"><link rel="preload" as="image" href="bones.webp" fetchpriority="low"><meta name="app-version" content="0.61"><title>アクアライアス 深淵 ｜ AquaRIUS -ABYSS-</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 40%,#12162cc2,#020917ea 80%),url(room.webp) center/cover fixed;color:#e5ebf4;font: bold 14px system-ui}
+main{width:min(96vw,145vh,1380px);container-type:inline-size;text-align:center}
+#case{position:relative;border-radius:5cqw;box-shadow:0 2cqw 3cqw #000c;transform-origin:center}
+canvas{width:100%;display:block}
+button{border:1px solid #566779;background:linear-gradient(#303e4e,#131920);border-radius:8px;color:inherit;font:inherit;cursor:pointer;box-shadow:0 3px 0 #05080b;white-space:nowrap;padding:0 .9cqw}
+button:hover{color:white;border-color:#7de7ff}
+button.on,button:active{background:#112431;color:#8dedff;box-shadow:inset 0 2px 5px #000}
+nav,#lab{display:flex;align-items:stretch;justify-content:center;gap:1cqw;margin-top:1.7cqw;font-size:clamp(12px,1.4cqw,18px);height:max(34px,4cqw)}
+#shake{color:#ffcb98} 
+#lab[hidden]{display:none}
+#hint{font-size:clamp(12px,1.42cqw,19px);color:#d6e4f3;margin:1.4cqw auto 0;text-shadow:0 2px 3px black}
+#lab{font-size:clamp(12px,1.2cqw,16px);align-items:center}
+#lab button{height:100%}
+@media(max-width:700px),(max-height:450px){main{width:min(99vw,148svh)}nav,#lab{gap:4px;margin-top:6px}button{padding:0 6px}kbd{display:none}#hint{margin-top:5px}}
+@media(orientation:portrait){main{width:99vw}nav,#lab{flex-wrap:wrap;height:auto}nav button,#lab button{height:38px}}
+
+nav,#lab,#hint{position:relative;z-index:3}
+body:has(#lab:not([hidden])) main{width:min(98vw,130svh,1380px)}
+@media(max-height:450px){body:has(#lab:not([hidden])) main{width:min(99vw,131svh)}#lab:not([hidden])+#hint{display:none}}
+body{overflow:hidden}
+
+body{background:linear-gradient(#1b0e0b21,#16090516 72%,#170a0570),url(room.webp) center/100% 100% fixed}
+main{width:min(92vw,143svh,1460px)}
+#case{box-shadow:none;border-radius:0;filter:drop-shadow(0 .9cqw .7cqw #170900a8)}
+.pump,button.pump.on,.pump:active,.pump:hover{position:absolute;top:51.6%;left:.45%;width:12.4%;height:24%;border-radius:50%;border:0;box-shadow:none;background:none;color:transparent;font-size:0}
+
+#stage{position:relative}
+
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3svh;padding-bottom:4svh}
+#carton{width:min(67vw,119svh,calc((90svh - 52px)*1.75));height:auto;filter:drop-shadow(1px 4px 2px #3f190789) drop-shadow(8px 12px 15px #46200750);cursor:pointer}
+#begin{position:relative;padding:0 0 0 .2em;width:min(224px,60vw);height:clamp(38px,7svh,52px);background:linear-gradient(#f36425,#c4370f);color:#fffbe3;border:2px solid #ffdb88;border-radius:30px;font-size:clamp(16px,2.7svh,22px);box-shadow:0 4px #812606,0 7px 10px #33130077,inset 0 2px #ffffff55;letter-spacing:.2em}
+#begin:focus-visible{outline:2px solid #fff4c9;outline-offset:5px}
+#begin:hover{filter:brightness(1.1)}
+#begin:active{transform:translateY(3px);box-shadow:0 1px #85260f}
+body:not(.play) nav,body:not(.play) #hint,body:not(.play) #lab,body:not(.play) .pump{visibility:hidden}
+body.closed main,body.play #cover,body.opening #cover{display:none}
+nav button,#lab button{background:linear-gradient(#185e55,#093832);border-color:#68a393;color:#fff8eb}
+nav{gap:.65cqw}
+nav button:hover,#lab button:hover{border-color:#ffe3ae;background:linear-gradient(#207269,#09443b)}
+nav button.on,nav button:active,#lab button:active{background:#052f2b;color:#fff4d4}
+#shake{color:#ffe1b9}
+#hint{width:fit-content;max-width:100%;background:#160f09a1;border-radius:22px;padding:2px 12px}
+#case{filter:drop-shadow(.3cqw 1cqw .7cqw #200f08a6)}
+
+
+#hint{color:#fff6e3;text-shadow:0 1px 4px black,0 0 8px black}
+@media(max-height:450px),(max-width:700px){nav{gap:4px}button{padding:0 5px}main{width:min(99vw,146svh)}#carton{width:min(67vw,119svh,calc((90svh - 52px)*1.75))}}
+
+@media(prefers-reduced-motion:reduce){body.play main{transition:none}}
+
+#opening{position:fixed;inset:0;width:100%;height:100%;display:none;z-index:6;pointer-events:none}
+body.opening #opening{display:block}
+body.opening main{visibility:hidden}body.opening #case{visibility:hidden;pointer-events:none}
+@media(orientation:portrait){#carton{width:94vw}#cover{justify-content:center}}
+#deck{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+@media(orientation:landscape){#carton{width:min(64vw,119svh,calc((90svh - 52px)*1.75));margin-right:5vw}}
+
+
+@font-face{font-family:pen;src:url(Yomogi-Regular.ttf);font-display:swap}
+#case canvas{cursor:grab}#case canvas:active{cursor:grabbing}
+nav,#lab{gap:clamp(7px,1.25cqw,17px)}
+nav button,#lab button{display:grid;place-items:center;padding:0;width:clamp(41px,5.1cqw,68px);height:100%;position:relative}
+nav svg,#lab svg{width:64%;height:68%;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none}
+button[aria-pressed=true]{color:#ffda85;background:#08352f}
+nav button:is(:hover,:focus-visible):after,#lab button:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font:700 13px system-ui;color:white;background:#102622;padding:4px 8px;border-radius:4px;z-index:10}
+#hint{position:relative;width:fit-content;max-width:98%;background:linear-gradient(173deg,#ebd78c,#fff4be 31%,#ffeb9e 92%,#ffe38b);color:#142d52;border-radius:0;box-shadow:1px 4px 5px #2a1203a3;transform:rotate(-1.4deg);font:normal clamp(16px,2.5cqw,36px)/1.32 pen,cursive;text-shadow:.022em .016em currentColor;padding:.27em 1.05em;margin:1.55cqw auto 0}
+#hint:before{content:'';position:absolute;left:41%;top:-.36em;width:18%;height:.78em;transform:rotate(3deg);background:linear-gradient(112deg,#f4deaaa1,#ffefd880,#f7d29394);box-shadow:0 1px 1px #85653948}
+#hint span{display:inline-block}
+#hint b,#hint em{font:inherit;position:relative;isolation:isolate;white-space:nowrap}
+#hint b:before,#hint em:before{content:'';position:absolute;z-index:-1;left:-2%;right:-1%;height:55%;top:42%;background:#ffaf39a8;clip-path:polygon(1% 9%,98% 0,100% 92%,35% 96%,0 100%)}
+#hint em{color:#ac2523}
+#hint em:before{height:15%;top:94%;background:#d33a2a;clip-path:polygon(0 42%,30% 8%,98% 18%,100% 84%,31% 51%,1% 95%)}
+#hint small{display:block;font-size:.93em;margin-top:.12em}
+@media(max-height:450px){main{width:min(99vw,127svh)}#hint{max-width:97vw;padding:2px 9px;margin-top:8px;transform:rotate(-.6deg)}}
+@media(orientation:portrait){nav,#lab{height:38px;gap:5px}nav button,#lab button{width:39px}}
+@media(orientation:portrait){#hint{font-size:clamp(16px,4.6vw,24px);padding:.45em .7em}#hint small{line-height:1.6}}
+@media(orientation:landscape) and (max-height:540px){#hint{width:max-content;max-width:98vw;left:50%;margin-left:0;transform:translateX(-50%) rotate(-.6deg)}}
+@media(orientation:portrait){body{background-size:cover}#deck{display:none}}
+
+#loss{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;max-width:92%;background:#082b30f5;border:1px solid #cba462;border-radius:1.6cqw;box-shadow:0 4px 16px #06112477;padding:1cqw 3cqw 1.3cqw;color:#fff6e2;font-size:clamp(13px,1.85cqw,28px);line-height:1.4}
+#loss strong{display:block;font-size:1.55em;color:#ffd173;letter-spacing:.04em}
+#continue{margin-top:.6em;border:1px solid #ffdfa2;border-radius:2em;padding:.32em 1.25em;background:linear-gradient(#ef6721,#b23c0f);color:white;box-shadow:0 2px 0 #873507;min-height:34px}
+#continue:hover,#continue:focus-visible{background:#ff8b35;color:#20140b}
+#continue:active{transform:translateY(2px)}
+@media(max-height:450px){#loss{padding:4px 14px 7px}#continue{margin-top:4px}}
+#bossPick{border-radius:7px;border:1px solid #86b9a0;color:#fff8eb;background:#0a443d;font:bold clamp(12px,1.45cqw,19px) system-ui;padding:0 .45em;max-width:38vw;cursor:pointer}
+#bossPick:disabled{opacity:1;cursor:default}
+@media(max-height:420px){main{width:min(98vw,118svh)}#hint{font-size:15px;margin-top:6px}nav button{width:36px}nav{height:32px}}
+@media(max-width:490px){nav{flex-wrap:wrap;height:auto}nav button,#bossPick{height:34px}#bossPick{max-width:calc(100% - 140px)}}
+body.play.turning #hint{visibility:hidden}
+body.play.turning nav{position:absolute;top:calc(100% + (100svh - 100%)/2);left:0;width:100%;margin:0;transform:translateY(calc(-100% - 5px))}
+body.play.turning main{position:relative}
+#test{display:none}.viewing nav>:not(#pool):not(#sound){display:none}.viewing #pool{background:#ac4622;width:auto;padding:0 12px;display:flex;align-items:center;gap:8px}.viewing #pool:after{content:'ゲームに戻る';white-space:nowrap}.viewing #pool svg{width:24px}
+
+#ocean{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:0;margin:0;background:url(room.webp) center/cover;color:white;overflow:hidden}
+#ocean canvas{height:100%;touch-action:none}
+#ocean header{position:absolute;inset:max(8px,env(safe-area-inset-top)) 10px auto;display:flex;justify-content:space-between;align-items:center;font:bold clamp(12px,1.5vw,17px) sans-serif;pointer-events:none}
+#ocean button,#ocean span{all:unset;padding:9px 13px;border-radius:22px;background:#021e38bb;color:white}
+#ocean button{pointer-events:auto;cursor:pointer;border:1px solid #ffffff94}
+#ocean button:hover,#ocean button:focus-visible{background:#15567d}
+
+#ocean canvas{background:linear-gradient(#77c8d628,#00415a42);backdrop-filter:blur(1.5px);box-shadow:inset 0 0 24px #00374683}
+#ocean.finale header{display:none}
+#ocean footer{position:absolute;bottom:7%;width:100%;text-align:center;font:bold clamp(13px,2vw,18px) system-ui}
+#ocean footer button{margin:4px}
+#hold{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#082b30f2;border:1px solid #cba462;border-radius:12px;padding:.65em 1.6em;color:#ffd173;font-size:clamp(16px,2.5cqw,34px);box-shadow:0 4px 16px #001a22aa}
+#pauseActions{display:flex;justify-content:center;gap:.5em;flex-wrap:wrap;margin-top:.45em}
+#resume,#pauseExit{display:block;border-radius:22px;padding:.38em 1.15em;font-size:.76em;color:white;min-height:34px}
+#resume{background:linear-gradient(#ef6721,#b23c0f);border-color:#ffd89a}
+#pauseExit{background:linear-gradient(#36565d,#1b363d);border-color:#afc4c8}
+#pauseExit:hover,#pauseExit:focus-visible{background:#355c65;border-color:#fff0d0}
+#quitAsk{color:#fff0d4;background:#082e38f8;border:1px solid #deb77b;border-radius:15px;text-align:center;padding:18px 22px;max-width:calc(100vw - 28px);font:600 clamp(13px,2vw,17px)/1.6 system-ui;box-shadow:0 12px 36px #0009}
+#quitAsk strong{font-size:1.2em;color:#ffdb91}
+#quitAsk p{margin:.65em 0;color:#fff}
+#quitAsk::backdrop{background:#00121da0}
+#quitAsk button{min-height:38px;padding:4px 13px}
+#quitAsk button[value=quit]{background:#a43b13;border-color:#ffce93}
+#pause path{stroke-width:3.5}
+#pause[aria-pressed=true] path{fill:currentColor;stroke-width:1.5}
+nav button:disabled,#ocean button:disabled{opacity:.58;cursor:default;pointer-events:none}
+#ocean header{gap:6px}
+#ocean button[hidden]{display:none}
+#ocean header #poolTest{background:#205b70;border-color:#9fdbe6;white-space:nowrap}
+#ocean header span{white-space:nowrap}
+@media(max-width:490px){#ocean header span small{display:none}#ocean header{font-size:11px}#ocean header #poolTest{white-space:normal;max-width:110px}}
+#ocean header span{margin-right:auto}
+#releaseAsk{color:#ffe6ae;background:#072d38f7;border:1px solid #deb77b;border-radius:15px;text-align:center;padding:18px;font:600 clamp(13px,2vw,17px)/1.6 system-ui}
+#releaseAsk strong{font-size:1.2em}
+#releaseAsk p{color:#fff;margin:.65em 0}
+#releaseAsk::backdrop{background:#00121d80}
+#releaseAsk button[value=release]{background:#ad3618}
+@media(max-width:490px){#bossPick{max-width:calc(100% - 180px)}#ocean header{inset:9px 5px auto;gap:3px}#ocean header button,#ocean header span{padding:8px 6px}}
+@media(max-width:370px){#ocean header small{display:none}}
+</style><link rel="stylesheet" href="booklet.css?v=061"><body class="closed">
+<svg id="deck" aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#352c26"/><stop offset=".78" stop-color="#211911"/><stop offset="1" stop-color="#090705"/></linearGradient>
+ <linearGradient id="bakelite" x2=".3" y2="1"><stop stop-color="#161311"/><stop offset=".55" stop-color="#4d4339"/><stop offset="1" stop-color="#2b2118"/></linearGradient>
+ <linearGradient id="steel" x2="1" y2=".25"><stop stop-color="#766151"/><stop offset=".37" stop-color="#fff0cb"/><stop offset=".63" stop-color="#bfa884"/><stop offset="1" stop-color="#766452"/></linearGradient>
+</defs>
+<defs><clipPath id="keytop"><rect x="-4" y="-1" width="175" height="13.2"/></clipPath><clipPath id="keyfront"><rect x="-4" y="12" width="175" height="20"/></clipPath><g id="keys">
+ <title>取り出し・停止・早送り・巻き戻し・再生と録音・一時停止</title>
+ <path d="M-2 22V11L4 0H165V22Z" fill="#15100c"/>
+ <path fill="url(#edge)" stroke="#0e0906" d="M0 12v9h22v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M0 12l5-12h22l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M1 12h20"/><ellipse cx="13" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/><ellipse cx="13" cy="6.6" rx="4" ry="2.2" fill="#235a95"/><path fill="url(#edge)" stroke="#0e0906" d="M23 12v9h22v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M23 12l5-12h22l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M24 12h20"/><ellipse cx="36" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/><path fill="url(#edge)" stroke="#0e0906" d="M46 12v9h22v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M46 12l5-12h22l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M47 12h20"/><ellipse cx="59" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/><path fill="url(#edge)" stroke="#0e0906" d="M69 12v9h22v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M69 12l5-12h22l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M70 12h20"/><ellipse cx="82" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/><path fill="url(#edge)" stroke="#0e0906" d="M92 12v9h45v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M92 12l5-12h45l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M93 12h43"/><ellipse cx="105" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/><ellipse cx="105" cy="6.6" rx="4" ry="2.2" fill="#241c12"/><path d="M117 10l3-8h14l-3 8Z" fill="#f56918" stroke="#ffb563" stroke-width=".75"/><path fill="url(#edge)" stroke="#0e0906" d="M138 12v9h22v-9Z"/>
+ <path fill="url(#bakelite)" stroke="#0c0806" stroke-width=".9" d="M138 12l5-12h22l-5 12Z"/>
+ <path stroke="#b49a7c" stroke-width=".65" d="M139 12h20"/><ellipse cx="151" cy="6.6" rx="8" ry="4.1" fill="url(#steel)" stroke="#746555" stroke-width=".6"/>
+ <rect x="-1" y="22" width="162" height="8" rx="1" fill="#241e17"/><text x="11" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">⏏</text><text x="34" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">■</text><text x="57" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">◀◀</text><text x="80" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">▶▶</text><text x="103" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">◀</text><text x="126" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">●</text><text x="149" y="28" font-size="6.5" fill="#e1d4b0" text-anchor="middle">Ⅱ</text>
+</g></defs><g transform="matrix(.76 .077 0 .96 1349 482)"><use href="#keys" clip-path="url(#keyfront)"/><use href="#keys" transform="translate(0 12) skewX(-39) translate(0 -12)" clip-path="url(#keytop)"/></g></svg><div id="cover"><img id="carton" width="1659" height="948" src="cover51.webp" fetchpriority="high" alt="アクアライアス深淵"><button id="begin">あそぶ</button></div><main>
+<div id="stage"><div id="case"><canvas width="1746" height="901"></canvas>
+<button class="pump" id="left" aria-label="ポンプ A または Space">A</button></div>
+<section id="hold" hidden aria-label="一時停止">一時停止<div id="pauseActions"><button id="resume">再開</button><button id="pauseExit">終了（箱にしまう）</button></div></section><section id="loss" hidden aria-label="ゲームオーバー">
+<strong>ゲームオーバー</strong>
+<div id="remain"></div>
+<button id="continue">再挑戦</button>
+</section></div><nav><select id="bossPick" aria-label="対戦相手"></select><button id="rebox" title="箱に戻す" aria-label="箱に戻す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10 M7.5 5l9 4"/></svg></button><button id="pause" title="一時停止" aria-label="一時停止" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19 M16 5V19"/></svg></button><button id="sound" title="音を出す" aria-label="音を出す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6"/></svg></button><button id="pool" title="鑑賞モード" aria-label="鑑賞モード"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12Q10 2 17 10L22 6V18L17 14Q10 22 3 12Z"/><circle cx="8" cy="11" r="1"/></svg></button><button id="test" title="物理検証" aria-label="物理検証"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8 M10 3v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3 M7 15h10"/></svg></button></nav>
+<div id="lab" hidden><button id="thrust" title="推力を切る" aria-label="推力を切る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12a2 2 0 1 0-2-2 M2 12h17a2 2 0 1 0-2-2 M4 17h10a2 2 0 1 1-2 2"/></svg></button><button id="fin" title="胸ヒレ破壊" aria-label="胸ヒレ破壊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18Q11 4 21 4Q16 10 19 19Z M7 17l9-9 M9 17l6-4"/></svg></button><button id="plate" title="装甲解除" aria-label="装甲解除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L4 5v7q1 6 8 10 7-4 8-10V5z M14 3l-5 8h6l-5 9"/></svg></button><button id="flip" title="反転" aria-label="反転"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 17-2 M21 3v6h-6 M21 14a9 9 0 0 1-17 2M3 21v-6h6"/></svg></button><output></output></div>
+<div id="hint"><b>左ボタン</b> で <em>スタート</em>　<b>連打</b>で吸引<small>本体を<em>左右に振る</em>　ボタンで<b>円を描くと回転</b>　← → で傾ける</small></div></main>
+<canvas id="opening"></canvas><script>window.askPlay=()=>{window.playPending=true;document.getElementById("begin").textContent="準備中…"};document.getElementById("begin").onclick=document.getElementById("carton").onclick=window.askPlay</script><script src="release.js?v=061"></script></html>
+
+
+
